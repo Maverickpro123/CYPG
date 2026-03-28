@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centre for Youth in Policy and Governance — CYPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #071525;
+    --blue:       #0b2545;
+    --mid-blue:   #163a6b;
+    --gold:       #b8973a;
+    --gold-light: #d4b05a;
+    --green:      #16633c;
+    --white:      #ffffff;
+    --paper:      #f4f1eb;
+    --rule:       #d6cfc0;
+    --text:       #1c1c2e;
+    --muted:      #4a5570;
+    --faint:      #8090aa;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--paper);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--navy);
+    border-bottom: 1px solid rgba(184,151,58,0.35);
+    padding: 6px 0;
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: #7a8daa;
+    text-transform: uppercase;
+  }
+  .topbar a { color: #7a8daa; text-decoration: none; }
+  .topbar a:hover { color: var(--gold-light); }
+  .topbar-left { display: flex; gap: 28px; }
+
+  /* HEADER */
+  header {
+    background: var(--blue);
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    min-height: 72px;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+  }
+  .logo-seal { width: 52px; height: 52px; flex-shrink: 0; }
+  .logo-text-block { line-height: 1; }
+  .logo-text-block .org-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .logo-text-block .org-sub {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+  }
+  nav { display: flex; align-items: stretch; }
+  nav ul { display: flex; list-style: none; align-items: stretch; }
+  nav ul li { display: flex; align-items: stretch; }
+  nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #b0bed8;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: color 0.18s, border-color 0.18s;
+  }
+  nav ul li a:hover { color: var(--white); border-bottom-color: var(--gold); }
+  nav ul li.active a { color: var(--white); border-bottom-color: var(--gold); }
+  nav ul li.nav-join a {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    margin: 14px 0 14px 16px;
+    padding: 0 22px;
+    font-weight: 700;
+    border-radius: 1px;
+  }
+  nav ul li.nav-join a:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 520px;
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      linear-gradient(to right, #fff 1px, transparent 1px),
+      linear-gradient(to bottom, #fff 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .hero-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 72px 28px;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .hero-lead {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #8fa0c0;
+    max-width: 520px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 12px; }
+  .btn-gold {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 13px 30px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--gold);
+    transition: background 0.18s;
+  }
+  .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+  .btn-wire {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    padding: 13px 30px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.28);
+    transition: border-color 0.18s;
+  }
+  .btn-wire:hover { border-color: rgba(255,255,255,0.65); }
+
+  /* Hero panel */
+  .hero-panel {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top: 3px solid var(--gold);
+    padding: 28px;
+    background: rgba(255,255,255,0.04);
+  }
+  .panel-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .panel-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 12.5px;
+    gap: 16px;
+  }
+  .panel-row:last-child { border-bottom: none; }
+  .panel-row .key { color: #6a7a96; font-weight: 400; flex-shrink: 0; }
+  .panel-row .val { color: var(--white); font-weight: 600; text-align: right; line-height: 1.4; }
+
+  /* NOTICE */
+  .notice-strip {
+    background: var(--green);
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.15);
+  }
+  .notice-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 400;
+  }
+  .notice-badge {
+    background: rgba(255,255,255,0.18);
+    color: var(--white);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+
+  /* SHARED */
+  .section-pad { padding: 80px 0; }
+  .section-inner { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .section-kicker {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .section-kicker::before { content: ''; width: 24px; height: 1px; background: var(--gold); display: block; }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .section-intro {
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 600px;
+    font-weight: 300;
+  }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    margin-top: 52px;
+    align-items: start;
+  }
+  .about-copy p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-weight: 300;
+  }
+  .about-copy p strong { color: var(--text); font-weight: 600; }
+  .pull-quote {
+    margin: 32px 0;
+    padding: 20px 24px;
+    border-left: 3px solid var(--gold);
+    background: var(--paper);
+  }
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.5;
+    font-weight: 500;
+    margin: 0;
+  }
+  .pillars { display: flex; flex-direction: column; gap: 1px; }
+  .pillar {
+    display: grid;
+    grid-template-columns: 3px 1fr;
+    background: var(--paper);
+    transition: background 0.18s;
+  }
+  .pillar:hover { background: #ece8e0; }
+  .pillar-stripe { background: var(--rule); transition: background 0.18s; }
+  .pillar:hover .pillar-stripe { background: var(--gold); }
+  .pillar-body { padding: 20px 22px; }
+  .pillar-body h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; letter-spacing: 0.02em; }
+  .pillar-body p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* STATEMENTS */
+  .statements { background: var(--paper); }
+  .statements-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 52px;
+  }
+  .statement-card {
+    background: var(--white);
+    border-top: 3px solid var(--gold);
+    padding: 36px 32px;
+  }
+  .stmt-role {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .statement-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 18px;
+  }
+  .statement-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+  .statement-card p:last-of-type { margin-bottom: 0; }
+  .stmt-sig {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .stmt-sig strong { font-size: 13.5px; font-weight: 700; color: var(--navy); display: block; margin-bottom: 2px; }
+  .stmt-sig span { font-size: 11.5px; color: var(--faint); }
+
+  /* FOCUS */
+  .focus { background: var(--navy); }
+  .focus .section-heading { color: var(--white); }
+  .focus .section-intro { color: #6a7a96; }
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.07);
+    margin-top: 52px;
+  }
+  .focus-cell {
+    background: var(--blue);
+    padding: 34px 26px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .focus-cell:hover { background: #0f2e52; }
+  .focus-cell::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.22s;
+    transform-origin: left;
+  }
+  .focus-cell:hover::after { transform: scaleX(1); }
+  .focus-index {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: rgba(184,151,58,0.2);
+    line-height: 1;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .focus-cell h4 { font-size: 13.5px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+  .focus-cell p { font-size: 13px; color: #5a6e90; line-height: 1.7; font-weight: 300; }
+
+  /* MEMBERSHIP */
+  .membership-band {
+    background: var(--green);
+    padding: 72px 0;
+    text-align: center;
+  }
+  .membership-band h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.18;
+    margin-bottom: 16px;
+  }
+  .membership-band p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.75;
+    max-width: 540px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+  .btn-white {
+    display: inline-block;
+    background: var(--white);
+    color: var(--green);
+    padding: 14px 36px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.18s;
+  }
+  .btn-white:hover { background: var(--paper); }
+
+  /* CONTACT */
+  .contact-section { background: var(--white); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--rule);
+    margin-top: 52px;
+  }
+  .contact-cell { padding: 28px 22px; border-right: 1px solid var(--rule); }
+  .contact-cell:last-child { border-right: none; }
+  .contact-cell h4 {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact-cell p, .contact-cell a {
+    font-size: 13.5px; color: var(--muted); line-height: 1.65; text-decoration: none; display: block;
+  }
+  .contact-cell a:hover { color: var(--mid-blue); }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-body {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 52px 28px 40px;
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-about .ftr-org {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .footer-about p { font-size: 13px; color: #3a4a66; line-height: 1.75; font-weight: 300; }
+  .footer-col h5 { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 9px; }
+  .footer-col a { font-size: 13px; color: #3a4a66; text-decoration: none; transition: color 0.15s; }
+  .footer-col a:hover { color: #8090aa; }
+  .footer-base {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #2a3850;
+    letter-spacing: 0.04em;
+  }
+
+  /* Tanzania flag — CSS only */
+  .tz-flag { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #2a3850; letter-spacing: 0.04em; }
+  .tz-flag-svg { width: 28px; height: 17px; border-radius: 1px; overflow: hidden; }
+
+  /* ─────────────────────────────────────────
+     HAMBURGER BUTTON
+  ───────────────────────────────────────── */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin: auto 0;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--white);
+    transition: all 0.22s;
+    transform-origin: center;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ─────────────────────────────────────────
+     TABLET — 960px
+  ───────────────────────────────────────── */
+  @media (max-width: 960px) {
+    /* Topbar */
+    .topbar-left span:last-child { display: none; }
+
+    /* Header — show hamburger, hide desktop nav */
+    .nav-toggle { display: flex; }
+    header nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--blue);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 3px solid var(--gold);
+      z-index: 300;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    header nav.open { display: block; }
+    header nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 0;
+    }
+    nav ul li { display: block; }
+    nav ul li a {
+      padding: 13px 24px;
+      border-bottom: none;
+      border-left: 3px solid transparent;
+      margin: 0;
+      font-size: 12px;
+    }
+    nav ul li a:hover { border-left-color: var(--gold); background: rgba(255,255,255,0.04); }
+    nav ul li.active a { border-left-color: var(--gold); }
+    nav ul li.nav-join { padding: 12px 24px; }
+    nav ul li.nav-join a {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      margin: 0;
+      padding: 12px 20px;
+      display: block;
+      text-align: center;
+      border-radius: 1px;
+    }
+
+    /* Header inner needs relative for absolute nav */
+    .header-inner { position: relative; }
+
+    /* Hero */
+    .hero-inner {
+      grid-template-columns: 1fr;
+      padding: 56px 24px;
+      gap: 0;
+    }
+    .hero-panel { display: none; }
+    .hero h1 { font-size: 44px; }
+
+    /* About */
+    .about-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    /* Statements */
+    .statements-grid { grid-template-columns: 1fr; gap: 20px; margin-top: 40px; }
+
+    /* Focus */
+    .focus-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Contact */
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .contact-cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .contact-cell:nth-child(2n) { border-right: none; }
+    .contact-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+    /* Footer */
+    .footer-body { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-about { grid-column: 1 / -1; }
+
+    /* Section headings */
+    .section-heading { font-size: 34px; }
+  }
+
+  /* ─────────────────────────────────────────
+     MOBILE — 600px
+  ───────────────────────────────────────── */
+  @media (max-width: 600px) {
+    /* Topbar */
+    .topbar-inner { flex-direction: column; gap: 4px; text-align: center; padding: 8px 20px; }
+    .topbar-left { justify-content: center; gap: 16px; }
+
+    /* Header */
+    .header-inner { padding: 0 20px; min-height: 64px; }
+    .logo-seal { width: 40px; height: 40px; }
+    .logo-text-block .org-name { font-size: 13px; }
+    .logo-text-block .org-sub { font-size: 8.5px; }
+
+    /* Hero */
+    .hero-inner { padding: 44px 20px; }
+    .hero h1 { font-size: 34px; line-height: 1.12; }
+    .hero-lead { font-size: 14.5px; margin-bottom: 32px; }
+    .hero-eyebrow { font-size: 9.5px; margin-bottom: 16px; }
+    .hero-actions { flex-direction: column; gap: 10px; }
+    .btn-gold, .btn-wire { text-align: center; padding: 14px 24px; width: 100%; }
+
+    /* Notice */
+    .notice-inner { flex-direction: column; gap: 8px; align-items: flex-start; font-size: 11.5px; padding: 12px 20px; }
+
+    /* Sections */
+    .section-pad { padding: 56px 0; }
+    .section-inner { padding: 0 20px; }
+    .section-heading { font-size: 28px; }
+    .section-intro { font-size: 14px; }
+
+    /* About */
+    .about-layout { margin-top: 32px; gap: 32px; }
+    .about-copy p { font-size: 14px; }
+    .pull-quote p { font-size: 18px; }
+
+    /* Statements */
+    .statement-card { padding: 24px 20px; }
+    .statement-card h3 { font-size: 19px; }
+    .statement-card p { font-size: 13.5px; }
+    .statements-grid { margin-top: 32px; }
+
+    /* Focus */
+    .focus-grid { grid-template-columns: 1fr; }
+    .focus-cell { padding: 26px 20px; }
+
+    /* Membership */
+    .membership-band { padding: 52px 20px; }
+    .membership-band h2 { font-size: 30px; }
+    .membership-band p { font-size: 14px; }
+    .btn-white { display: block; text-align: center; padding: 14px 24px; }
+
+    /* Contact */
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+    .contact-cell:last-child { border-bottom: none; }
+
+    /* Footer */
+    .footer-body {
+      grid-template-columns: 1fr;
+      padding: 40px 20px 28px;
+      gap: 28px;
+    }
+    .footer-about { grid-column: 1; }
+    .footer-base {
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 10.5px;
+    }
+  }
+
+  /* ─────────────────────────────────────────
+     SMALL MOBILE — 380px
+  ───────────────────────────────────────── */
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 29px; }
+    .logo-text-block .org-name { font-size: 11.5px; }
+    .logo-seal { width: 36px; height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span>Dar es Salaam, Tanzania</span>
+      <span>Est. 2026</span>
+    </div>
+    <a href="mailto:centreforyouthpolicygovernance@gmail.com">centreforyouthpolicygovernance@gmail.com</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <svg class="logo-seal" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="26" cy="26" r="25" stroke="#b8973a" stroke-width="1.5" fill="#071525"/>
+        <circle cx="26" cy="26" r="21" stroke="rgba(184,151,58,0.3)" stroke-width="0.75" fill="none"/>
+        <rect x="14" y="31" width="24" height="9" fill="#b8973a"/>
+        <rect x="17" y="25" width="4" height="7" fill="#b8973a"/>
+        <rect x="24" y="23" width="4" height="9" fill="#b8973a"/>
+        <rect x="31" y="25" width="4" height="7" fill="#b8973a"/>
+        <polygon points="26,14 12,27 40,27" fill="#ffffff" opacity="0.9"/>
+        <rect x="11" y="39" width="30" height="1.5" fill="#16633c"/>
+        <text x="26" y="48" text-anchor="middle" font-family="serif" font-size="5" fill="rgba(184,151,58,0.7)" letter-spacing="2">CYPG</text>
+      </svg>
+      <div class="logo-text-block">
+        <span class="org-name">Centre for Youth in Policy and Governance</span>
+        <span class="org-sub">CYPG &nbsp;·&nbsp; United Republic of Tanzania</span>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+      <ul>
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Programmes</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Events</a></li>
+        <li class="nav-join"><a href="#">Join CYPG</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Youth &nbsp;·&nbsp; Policy &nbsp;·&nbsp; Governance</div>
+      <h1>Preparing the<br>Next Generation<br>of Leaders</h1>
+      <p class="hero-lead">CYPG is an intellectual platform that bridges the gap between academic knowledge and governance practice — building policy literacy, institutional awareness, and ethical leadership among Tanzania's youth.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-gold">Become a Member</a>
+        <a href="#" class="btn-wire">Our Mission</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-label">Organisation Overview</div>
+      <div class="panel-row"><span class="key">Full Name</span><span class="val">Centre for Youth in Policy and Governance</span></div>
+      <div class="panel-row"><span class="key">Acronym</span><span class="val">CYPG</span></div>
+      <div class="panel-row"><span class="key">Headquarters</span><span class="val">Dar es Salaam</span></div>
+      <div class="panel-row"><span class="key">Country</span><span class="val">United Republic of Tanzania</span></div>
+      <div class="panel-row"><span class="key">Founded</span><span class="val">2026</span></div>
+      <div class="panel-row"><span class="key">Founder &amp; CEO</span><span class="val">Shedrack Elisa Zadock</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICE STRIP -->
+<div class="notice-strip">
+  <div class="notice-inner">
+    <div class="notice-badge">Notice</div>
+    <span>CYPG is now accepting founding membership applications. Young people committed to governance and policy reform are encouraged to apply.</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about section-pad">
+  <div class="section-inner">
+    <div class="section-kicker">Our Foundation</div>
+    <h2 class="section-heading">Why CYPG Was Established</h2>
+    <p class="section-intro">Born from a consistent structural observation — that universities, institutions, and youth energy operate in isolation — CYPG builds the bridges that make informed governance participation possible.</p>
+    <div class="about-layout">
+      <div class="about-copy">
+        <p>Universities produce analytical thinkers. Institutions manage public systems. Youth bring energy and innovation. Yet these three pillars often operate in isolation. The absence of structured bridges between them limits the transformative potential of emerging leaders.</p>
+        <div class="pull-quote">
+          <p>"True empowerment is not merely about representation in spaces of decision-making; it is about understanding how those spaces function."</p>
+        </div>
+        <p>CYPG was founded on the conviction that <strong>sustainable participation in governance requires preparation before influence</strong>. When young people grasp institutional frameworks, policy processes, and regulatory systems, they engage more responsibly, more constructively, and more effectively.</p>
+        <p>Governance ecosystems thrive when generational continuity is nurtured deliberately. Institutions must be understood, respected, and strengthened — not approached with hostility or detachment.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-stripe"></div><div class="pillar-body"><h4>Policy Literacy</h4><p>Developing a working understanding of how policies are formulated, enacted, and evaluated within governance systems.</p></div></div>
+        <div class="pillar"><div class="pillar-stripe"></div><div class="pillar-body"><h4>Institutional Awareness</h4><p>Building appreciation for the structures, mandates, and interdependencies that define public institutions.</p></div></div>
+        <div class="pillar"><div class="pillar-stripe"></div><div class="pillar-body"><h4>Ethical Leadership</h4><p>Cultivating integrity, accountability, and principled decision-making as the foundation of public service.</p></div></div>
+        <div class="pillar"><div class="pillar-stripe"></div><div class="pillar-body"><h4>Generational Continuity</h4><p>Preparing youth to assume institutional responsibility with competence and long-term perspective.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP STATEMENTS -->
+<section class="statements section-pad">
+  <div class="section-inner">
+    <div class="section-kicker">Leadership</div>
+    <h2 class="section-heading">From Our Founder</h2>
+    <p class="section-intro">Statements from the leadership of CYPG on the centre's mandate and direction.</p>
+    <div class="statements-grid">
+
+      <div class="statement-card">
+        <div class="stmt-role">Founder's Statement</div>
+        <h3>A Commitment to Bridging Divides</h3>
+        <p>CYPG is not simply a youth initiative. It is an intellectual platform designed to cultivate policy literacy, institutional awareness, and ethical leadership. It seeks to move youth engagement beyond reactive discourse and toward informed contribution.</p>
+        <p>I strongly believe that governance ecosystems thrive when generational continuity is nurtured deliberately. By preparing young people to navigate governance systems with competence and integrity, we contribute to long-term institutional resilience.</p>
+        <p>CYPG stands as a commitment to bridging divides between academia and policymakers, between institutions and youth, and between ambition and preparation. The work ahead is gradual, thoughtful, and principled. But it is necessary.</p>
+        <div class="stmt-sig">
+          <strong>Shedrack Elisa Zadock</strong>
+          <span>Founder &amp; CEO, Centre for Youth in Policy and Governance</span>
+        </div>
+      </div>
+
+      <div class="statement-card">
+        <div class="stmt-role">Message from the Chief Executive Director — 20 March 2026</div>
+        <h3>Welcome to a Platform Built for Purpose</h3>
+        <p>Your decision to join CYPG reflects not only personal commitment, but a shared sense of responsibility toward shaping a better future through policy, governance, and leadership.</p>
+        <p>At CYPG, we believe that meaningful change is driven by individuals who are willing to engage, to listen, and to contribute with purpose. Your presence strengthens this vision and brings perspectives that will enrich our collective work.</p>
+        <p>As you become part of this growing community, I encourage you to actively participate, collaborate, and take initiative in advancing the values and objectives we stand for. Together, we have the opportunity to build a platform that is impactful, inclusive, and responsive to the needs of our society.</p>
+        <div class="stmt-sig">
+          <strong>Shedrack Elisa Zadock</strong>
+          <span>Executive Director, Centre for Youth in Policy and Governance</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS AREAS -->
+<section class="focus section-pad">
+  <div class="section-inner">
+    <div class="section-kicker">Strategic Focus</div>
+    <h2 class="section-heading">Areas of Work</h2>
+    <p class="section-intro">CYPG operates across six interconnected areas designed to build a complete profile of governance-ready leadership.</p>
+    <div class="focus-grid">
+      <div class="focus-cell"><span class="focus-index">01</span><h4>Policy Research &amp; Analysis</h4><p>Equipping members to understand, interrogate, and contribute to policy development at institutional and national levels.</p></div>
+      <div class="focus-cell"><span class="focus-index">02</span><h4>Governance Training</h4><p>Structured learning programmes on institutional governance, regulatory frameworks, and public administration.</p></div>
+      <div class="focus-cell"><span class="focus-index">03</span><h4>Youth Leadership Development</h4><p>Building the next generation of ethical, disciplined leaders for Tanzania's public and institutional sector.</p></div>
+      <div class="focus-cell"><span class="focus-index">04</span><h4>Institutional Engagement</h4><p>Facilitating structured dialogue and collaboration between youth, academia, and government institutions.</p></div>
+      <div class="focus-cell"><span class="focus-index">05</span><h4>Civic Education</h4><p>Promoting understanding of constitutional rights, civic responsibilities, and democratic participation.</p></div>
+      <div class="focus-cell"><span class="focus-index">06</span><h4>Knowledge &amp; Publications</h4><p>Producing policy briefs, governance guides, and analytical reports to bridge the gap between knowledge and practice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP CTA -->
+<div class="membership-band">
+  <h2>Join the Centre</h2>
+  <p>Membership is open to young people committed to understanding governance, engaging responsibly, and contributing to Tanzania's institutional future.</p>
+  <a href="#" class="btn-white">Apply for Membership</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section section-pad">
+  <div class="section-inner">
+    <div class="section-kicker">Contact</div>
+    <h2 class="section-heading">Get in Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-cell"><h4>Headquarters</h4><p>Dar es Salaam<br>United Republic of Tanzania</p></div>
+      <div class="contact-cell"><h4>Correspondence</h4><a href="mailto:centreforyouthpolicygovernance@gmail.com">centreforyouthpolicygovernance@gmail.com</a></div>
+      <div class="contact-cell"><h4>Social Media</h4><p>Shedrack Elisa Zadock<br>X · LinkedIn · Instagram · Facebook</p></div>
+      <div class="contact-cell"><h4>Communications</h4><p>Issued by the Communication Department, Centre for Youth in Policy and Governance</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-body">
+    <div class="footer-about">
+      <span class="ftr-org">Centre for Youth in Policy and Governance (CYPG)</span>
+      <p>Building a culture where youth participation in governance is guided by knowledge, discipline, and principled leadership. Dar es Salaam, Tanzania.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Organisation</h5>
+      <ul>
+        <li><a href="#">About CYPG</a></li>
+        <li><a href="#">Founder's Statement</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Strategic Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Programmes</h5>
+      <ul>
+        <li><a href="#">Policy Training</a></li>
+        <li><a href="#">Governance Forums</a></li>
+        <li><a href="#">Youth Leadership</a></li>
+        <li><a href="#">Publications</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Membership</h5>
+      <ul>
+        <li><a href="#">Join CYPG</a></li>
+        <li><a href="#">Member Benefits</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© 2026 Centre for Youth in Policy and Governance (CYPG). All rights reserved.</span>
+    <div class="tz-flag">
+      <svg class="tz-flag-svg" viewBox="0 0 28 17" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="17" fill="#1EB53A"/>
+        <rect width="28" height="17" fill="#00A3DD" x="0" clip-path="url(#upper)"/>
+        <polygon points="0,0 28,17 28,0" fill="#1EB53A"/>
+        <polygon points="0,0 28,17 0,17" fill="#00A3DD"/>
+        <polygon points="0,0 28,17 28,11 6,0" fill="#000000"/>
+        <polygon points="0,6 22,17 28,17 0,0" fill="#000000"/>
+        <polygon points="0,0 28,17 28,13.5 3.5,0" fill="#FCD116"/>
+        <polygon points="0,3.5 24.5,17 28,17 0,0" fill="#FCD116"/>
+      </svg>
+      United Republic of Tanzania
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+  // Close nav when a link is tapped on mobile
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
